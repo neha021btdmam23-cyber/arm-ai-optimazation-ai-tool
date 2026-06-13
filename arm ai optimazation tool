@@ -1,0 +1,30 @@
+import numpy as np
+import random
+
+# Define a simple 2D robotic arm with 2 joints
+class RoboticArm:
+    def __init__(self, link_lengths=[1.0, 1.0]):
+        self.link_lengths = link_lengths
+        self.angles = [0.0, 0.0]  # initial joint angles
+
+    def forward_kinematics(self):
+        # Compute end-effector position
+        x = self.link_lengths[0] * np.cos(self.angles[0]) + \
+            self.link_lengths[1] * np.cos(self.angles[0] + self.angles[1])
+        y = self.link_lengths[0] * np.sin(self.angles[0]) + \
+            self.link_lengths[1] * np.sin(self.angles[0] + self.angles[1])
+        return np.array([x, y])
+
+    def set_angles(self, angles):
+        self.angles = angles
+
+# Optimization challenge: reach a target point
+def fitness(angles, target):
+    arm = RoboticArm()
+    arm.set_angles(angles)
+    end_effector = arm.forward_kinematics()
+    # Fitness = negative distance to target (closer is better)
+    return -np.linalg.norm(end_effector - target)
+
+# Genetic Algorithm for optimization
+def genetic_algorithm
